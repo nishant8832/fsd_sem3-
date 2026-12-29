@@ -1,0 +1,19 @@
+require('dotenv').config();
+const express = require('express');
+const connectDB = require('./config/db');
+const studentRoutes = require('./routes/studentRoutes');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+connectDB();
+app.use(express.json());
+app.use('/students', studentRoutes);
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Experiment 9: Express + MongoDB Student REST API' });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
