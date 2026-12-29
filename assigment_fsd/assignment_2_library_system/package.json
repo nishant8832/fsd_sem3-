@@ -1,0 +1,12 @@
+{
+  "name": "assignment-2-library-management-system",
+  "version": "1.0.0",
+  "description": "Library Management System with HTML, CSS, JavaScript frontend and Express.js backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

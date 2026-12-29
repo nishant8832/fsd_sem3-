@@ -1,0 +1,9 @@
+{
+  "name": "assignment-3-static-header-http-server",
+  "version": "1.0.0",
+  "description": "Node.js built-in HTTP server serving plain text, HTML, and JSON responses with custom headers and status codes.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
