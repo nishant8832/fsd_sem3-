@@ -1,0 +1,23 @@
+{
+  "name": "fsd_project",
+  "version": "1.0.0",
+  "description": "Student Time Management System - Full Stack Development (Sem 3) Node.js Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "fsd",
+    "student",
+    "time-management",
+    "pomodoro",
+    "timetable"
+  ],
+  "author": "Nishant",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Student Time Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">SF</div>
+        <div>
+          <h1>StudyFlow</h1>
+          <span class="brand-sub">FSD Sem 3 • Node.js</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">
+          <span>📊</span> Dashboard
+        </button>
+        <button class="nav-btn" data-view="tasks">
+          <span>✅</span> Tasks & Assignments
+        </button>
+        <button class="nav-btn" data-view="timetable">
+          <span>🗓️</span> Weekly Timetable
+        </button>
+        <button class="nav-btn" data-view="timer">
+          <span>⏱️</span> Focus Timer
+        </button>
+        <button class="nav-btn" data-view="notes">
+          <span>📝</span> Study Notes
+        </button>
+        <button class="nav-btn" data-view="analytics">
+          <span>📈</span> Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggleBtn" class="btn btn-secondary btn-full">🌙 Dark Mode</button>
+        <a href="/api/export" class="btn btn-ghost btn-full" download>⬇️ Export JSON</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle" class="muted">Plan your classes, deadlines, and focus sessions.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="quickAddTaskBtn" class="btn btn-primary">+ Add Task</button>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats-grid" id="dashboardStats"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Upcoming Deadlines</h3>
+              <button class="link-btn" data-goto="tasks">View all →</button>
+            </div>
+            <div id="upcomingTasksList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 id="todayClassesHeading">Today's Classes</h3>
+              <button class="link-btn" data-goto="timetable">Full schedule →</button>
+            </div>
+            <div id="todayClassesList" class="list"></div>
+          </div>
+        </div>
+
+        <div class="card goal-card">
+          <div class="card-header">
+            <h3>Daily Focus Goal</h3>
+            <span id="goalText" class="badge">0 / 180 min</span>
+          </div>
+          <div class="progress-track">
+            <div id="goalProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="goal-controls">
+            <label for="dailyGoalInput" class="muted">Update daily target (minutes):</label>
+            <input type="number" id="dailyGoalInput" min="15" max="720" step="15" value="180" />
+            <button id="saveGoalBtn" class="btn btn-secondary">Save Goal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks View -->
+      <section id="view-tasks" class="view">
+        <div class="toolbar card">
+          <input type="text" id="taskSearch" placeholder="Search tasks or subjects..." />
+          <select id="taskStatusFilter">
+            <option value="all">All Status</option>
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Completed</option>
+          </select>
+          <select id="taskPriorityFilter">
+            <option value="all">All Priority</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button id="addTaskViewBtn" class="btn btn-primary">+ New Task</button>
+        </div>
+
+        <div class="card">
+          <div id="tasksList" class="task-list"></div>
+        </div>
+      </section>
+
+      <!-- Timetable View -->
+      <section id="view-timetable" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h3>Add Class / Lab</h3>
+          </div>
+          <form id="timetableForm" class="form-grid">
+            <select name="day" required>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+            </select>
+            <input type="text" name="subject" placeholder="Subject code (e.g. FSD)" required />
+            <input type="text" name="title" placeholder="Course title" />
+            <input type="time" name="startTime" value="09:00" required />
+            <input type="time" name="endTime" value="10:00" required />
+            <input type="text" name="room" placeholder="Room / Lab" />
+            <input type="text" name="instructor" placeholder="Instructor" />
+            <input type="color" name="color" value="#6366f1" title="Tag Color" />
+            <button type="submit" class="btn btn-primary">Add to Timetable</button>
+          </form>
+        </div>
+
+        <div id="timetableGrid" class="timetable-grid"></div>
+      </section>
+
+      <!-- Timer View -->
+      <section id="view-timer" class="view">
+        <div class="two-col">
+          <div class="card timer-card">
+            <div class="preset-row">
+              <button class="chip active" data-minutes="25" data-mode="Focus">Pomodoro 25m</button>
+              <button class="chip" data-minutes="50" data-mode="Focus">Deep Work 50m</button>
+              <button class="chip" data-minutes="5" data-mode="Break">Short Break 5m</button>
+              <button class="chip" data-minutes="15" data-mode="Break">Long Break 15m</button>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <p id="timerModeLabel" class="muted">Focus Session</p>
+
+            <div class="timer-inputs">
+              <input type="text" id="timerSubject" placeholder="Subject (e.g. FSD, DSA)" value="FSD" />
+              <input type="text" id="timerNote" placeholder="What are you studying?" />
+            </div>
+
+            <div class="timer-actions">
+              <button id="timerStartBtn" class="btn btn-primary">▶ Start</button>
+              <button id="timerPauseBtn" class="btn btn-secondary">⏸ Pause</button>
+              <button id="timerResetBtn" class="btn btn-ghost">↺ Reset</button>
+              <button id="timerLogBtn" class="btn btn-success">✓ Log Session Now</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Study Sessions</h3>
+              <span id="totalSessionMins" class="badge">0 min total</span>
+            </div>
+            <div id="sessionsList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes View -->
+      <section id="view-notes" class="view">
+        <div class="card">
+          <h3>Quick Study Note</h3>
+          <form id="noteForm" class="note-form">
+            <input type="text" name="subject" placeholder="Subject / Tag (e.g. DBMS)" />
+            <textarea name="content" rows="3" placeholder="Write a reminder, formula, or task note..." required></textarea>
+            <button type="submit" class="btn btn-primary">Save Note</button>
+          </form>
+        </div>
+        <div id="notesGrid" class="notes-grid"></div>
+      </section>
+
+      <!-- Analytics View -->
+      <section id="view-analytics" class="view">
+        <div class="two-col">
+          <div class="card">
+            <h3>Focus Time by Subject</h3>
+            <div id="subjectChart" class="chart-area"></div>
+          </div>
+          <div class="card">
+            <h3>Task Priority Breakdown</h3>
+            <div id="priorityChart" class="chart-area"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Completion Summary</h3>
+          <div id="completionSummary" class="stats-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Task Modal -->
+  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-content">
+      <div class="card-header">
+        <h3 id="taskModalTitle">Add New Task</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="taskForm" class="modal-form">
+        <input type="hidden" name="id" />
+        <label>Title
+          <input type="text" name="title" placeholder="e.g. Submit Node.js Assignment" required />
+        </label>
+        <div class="form-row">
+          <label>Subject
+            <input type="text" name="subject" placeholder="FSD / DSA / DBMS" required />
+          </label>
+          <label>Category
+            <select name="category">
+              <option>Assignment</option>
+              <option>Lab</option>
+              <option>Project</option>
+              <option>Exam</option>
+              <option>Reading</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Priority
+            <select name="priority">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Due Date
+            <input type="date" name="dueDate" required />
+          </label>
+          <label>Est. Hours
+            <input type="number" name="estimatedHours" min="0.5" max="40" step="0.5" value="2" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

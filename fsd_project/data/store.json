@@ -1,0 +1,176 @@
+{
+  "student": {
+    "name": "Student",
+    "semester": "Semester 3",
+    "dailyGoalMinutes": 180
+  },
+  "tasks": [
+    {
+      "id": "tsk_1",
+      "title": "Complete Express.js REST API Lab",
+      "subject": "FSD",
+      "category": "Lab",
+      "priority": "High",
+      "status": "in-progress",
+      "dueDate": "2026-12-31",
+      "estimatedHours": 3,
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "tsk_2",
+      "title": "Revise Binary Trees & Heaps",
+      "subject": "DSA",
+      "category": "Exam",
+      "priority": "High",
+      "status": "todo",
+      "dueDate": "2027-01-02",
+      "estimatedHours": 4,
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "tsk_3",
+      "title": "ER Diagram Normalization Sheet",
+      "subject": "DBMS",
+      "category": "Assignment",
+      "priority": "Medium",
+      "status": "todo",
+      "dueDate": "2027-01-03",
+      "estimatedHours": 2,
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "tsk_4",
+      "title": "Process Scheduling Notes Summary",
+      "subject": "OS",
+      "category": "Reading",
+      "priority": "Low",
+      "status": "done",
+      "dueDate": "2026-12-30",
+      "estimatedHours": 1.5,
+      "completedAt": "2026-12-30T04:34:10.484Z",
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "tsk_5",
+      "title": "Prepare Semester Mini-Project Demo",
+      "subject": "FSD",
+      "category": "Project",
+      "priority": "High",
+      "status": "todo",
+      "dueDate": "2027-01-05",
+      "estimatedHours": 5,
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    }
+  ],
+  "timetable": [
+    {
+      "id": "cls_1",
+      "day": "Monday",
+      "subject": "FSD",
+      "title": "Full Stack Development",
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "room": "Lab 204",
+      "instructor": "Prof. Sharma",
+      "color": "#6366f1"
+    },
+    {
+      "id": "cls_2",
+      "day": "Monday",
+      "subject": "DSA",
+      "title": "Data Structures",
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "room": "Room 301",
+      "instructor": "Prof. Mehta",
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "cls_3",
+      "day": "Tuesday",
+      "subject": "DBMS",
+      "title": "Database Management",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "room": "Room 108",
+      "instructor": "Prof. Rao",
+      "color": "#10b981"
+    },
+    {
+      "id": "cls_4",
+      "day": "Wednesday",
+      "subject": "OS",
+      "title": "Operating Systems",
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "room": "Room 202",
+      "instructor": "Prof. Verma",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "cls_5",
+      "day": "Thursday",
+      "subject": "FSD",
+      "title": "Node.js Practical Lab",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "room": "Lab 105",
+      "instructor": "Prof. Sharma",
+      "color": "#6366f1"
+    },
+    {
+      "id": "cls_6",
+      "day": "Friday",
+      "subject": "DSA",
+      "title": "Algorithms Tutorial",
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "room": "Room 305",
+      "instructor": "Prof. Mehta",
+      "color": "#0ea5e9"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "ses_1",
+      "subject": "FSD",
+      "mode": "Focus",
+      "durationMinutes": 50,
+      "note": "Built HTTP routes and JSON storage",
+      "date": "2026-12-30",
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "ses_2",
+      "subject": "DSA",
+      "mode": "Focus",
+      "durationMinutes": 45,
+      "note": "Practiced tree traversal questions",
+      "date": "2026-12-29",
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "ses_3",
+      "subject": "DBMS",
+      "mode": "Focus",
+      "durationMinutes": 30,
+      "note": "Reviewed 3NF and BCNF examples",
+      "date": "2026-12-28",
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note_1",
+      "subject": "FSD",
+      "content": "Remember to push fsd_project to GitHub before Friday submission.",
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    },
+    {
+      "id": "note_2",
+      "subject": "Exam",
+      "content": "Mid-sem timetable releases next Monday. Focus on DSA & OS first.",
+      "createdAt": "2026-12-30T04:34:10.484Z"
+    }
+  ]
+}
